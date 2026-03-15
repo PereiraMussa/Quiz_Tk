@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Diagnóstico TikTok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+
+
+</head>
+<body>
+
+<!-- ══════════════════════════
+     ① HOOK
+══════════════════════════ -->
+<div id="s-hook" class="screen active">
+  <div class="hook-blob"></div>
+  <div class="hook-grid">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hook-inner">
+    <!-- eyebrow -->
+    <div class="hook-eye">
+      <div class="eye-dot"></div>
+      <span class="eye-label">Diagnóstico gratuito · 2 minutos</span>
+    </div>
+
+    <!-- headline -->
+    <div class="hook-headline">
+      <span class="hook-big">A VERDADE</span>
+      <span class="hook-big">SOBRE QUEM</span>
+      <span class="hook-big">USA <span class="r">TIKTOK</span></span>
+      <span class="hook-big">TODO DIA</span>
+      <div class="hook-rule"></div>
+      <p class="hook-sub">Responda 7 perguntas rápidas e descubra se você está apenas perdendo tempo… ou perdendo uma oportunidade de ganhar dinheiro.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="hook-bottom">
+      <button class="btn-pill" onclick="go('s-quiz'); startQuiz()">
+        Fazer diagnóstico agora
+        <div class="pill-arrow">
+          <svg width="17" height="17" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </button>
+      <div class="hook-meta">
+        <div class="meta-it">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% gratuito
+        </div>
+        <div class="meta-it">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Menos de 2 min
+        </div>
+        <div class="meta-it">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Resultado imediato
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════
+     ② QUIZ
+══════════════════════════ -->
+<div id="s-quiz" class="screen">
+
+  <div class="quiz-bar">
+    <div class="quiz-brand">tikTok<em>Diag</em></div>
+    <div class="quiz-count" id="q-count">01 / 07</div>
+  </div>
+
+  <div class="step-dots" id="step-dots"></div>
+  <div class="step-hint" id="step-hint">Selecione uma resposta</div>
+
+  <div class="quiz-body">
+    <div class="q-pill">
+      <span class="q-pill-emoji" id="q-emoji">📱</span>
+      <span class="q-pill-label" id="q-ctx">Comportamento</span>
+    </div>
+    <div class="q-text"  id="q-text"></div>
+    <div class="q-hint"  id="q-hint-txt"></div>
+    <div class="answers" id="answers"></div>
+    <div class="nudge"   id="nudge">
+      <span class="nudge-icon" id="n-icon">💡</span>
+      <span class="nudge-txt"  id="n-txt"></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════
+     ③ LOADING
+══════════════════════════ -->
+<div id="s-load" class="screen">
+  <div class="load-rings">
+    <div class="load-ring"></div>
+    <div class="load-ring"></div>
+    <div class="load-ring"></div>
+    <div class="load-dot-wrap"><div class="load-dot"></div></div>
+  </div>
+  <div class="load-eyebrow">A analisar</div>
+  <div class="load-msg" id="load-msg">O seu perfil</div>
+  <div class="load-bar-wrap"><div class="load-bar" id="load-bar"></div></div>
+</div>
+
+
+<!-- ══════════════════════════
+     ④ RESULT
+══════════════════════════ -->
+<div id="s-result" class="screen">
+
+  <div class="res-hero">
+    <div class="res-hero-in">
+      <div class="res-tag"><div class="res-tag-line"></div>Diagnóstico concluído</div>
+      <div class="res-headline">SEU POTENCIAL<br>NO TIKTOK</div>
+
+      <div class="res-score-row">
+        <div class="res-score-num" id="res-pct">0%</div>
+        <div class="res-score-side">
+          <span class="res-score-label">potencial</span>
+          <div class="res-bar-track"><div class="res-bar-fill" id="res-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="res-chip">
+        <div class="res-chip-dot"></div>
+        <span class="res-chip-text">Usuário preso no modo espectador</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-body">
+
+    <!-- diagnosis -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-icon" style="background:#FFF1F3">🔍</div>
+        <div class="card-title">O que o seu diagnóstico revela</div>
+      </div>
+      <div class="card-body">
+        Você está a consumir TikTok de forma passiva — sem estratégia, sem crescimento, sem retorno financeiro. Enquanto isso, criadores com o mesmo celular estão a construir audiências e a gerar renda todos os dias.
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val">4h+</div>
+        <div class="stat-lbl">por dia a assistir</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val red">0 MT</div>
+        <div class="stat-lbl">gerado até agora</div>
+      </div>
+    </div>
+
+    <!-- warning -->
+    <div class="warn">
+      <p><strong>⚠️ A cada hora que você passa a assistir sem criar,</strong> você está a dar dinheiro a outra pessoa. O algoritmo é democrático — mas só recompensa quem publica. Você está do lado errado da tela.</p>
+    </div>
+
+    <!-- opportunity -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-icon" style="background:#F0FDF4">💡</div>
+        <div class="card-title">O que os criadores fazem diferente</div>
+      </div>
+      <div class="card-body">
+        Não precisaram de equipamentos caros ou talento especial. Apenas o método certo.
+        <div class="checklist">
+          <div class="check-it">
+            <div class="check-dot"><svg width="9" height="9" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Entenderam como o algoritmo distribui conteúdo
+          </div>
+          <div class="check-it">
+            <div class="check-dot"><svg width="9" height="9" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Criaram consistência com um método replicável
+          </div>
+          <div class="check-it">
+            <div class="check-dot"><svg width="9" height="9" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Começaram do zero, com apenas um celular
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- countdown -->
+    <div class="countdown">
+      <div class="cd-left">
+        <span class="cd-eye">Acesso especial</span>
+        <div class="cd-lbl">Oferta disponível por tempo limitado</div>
+      </div>
+      <div class="cd-time" id="cd-time">15:00</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <div class="cta-proof">+3.400 alunos já transformaram o TikTok em renda</div>
+      <a class="btn-cta" href="https://pay.tutora.co.mz/75e26d11e7fb4f4a86737f816c75529b" target="_blank">
+        Quero aprender o método agora
+        <div class="cta-arrow">
+          <svg width="17" height="17" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <div class="cta-guar">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Acesso imediato · Garantia de 7 dias
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════
+     JAVASCRIPT
+══════════════════════════ -->
+<script>
+
+</script>
+<script src="assets/scripts.js"></script>
+</body>
+</html>
